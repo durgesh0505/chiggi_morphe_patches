@@ -76,11 +76,11 @@ private object BillingClientImplQueryPurchasesFingerprint : Fingerprint(
     parameters = listOf("Lcom/android/billingclient/api/QueryPurchasesParams;", "Lcom/android/billingclient/api/PurchasesResponseListener;"),
 )
 
-private object GoogleBillingServiceIsSupportGooglePayFingerprint : Fingerprint(
+private object GoogleBillingServiceCheckGooglePaySupportFingerprint : Fingerprint(
     definingClass = "Lcom/bytedance/pipo/iap/google/GoogleBillingService;",
-    name = "isSupportGooglePay",
+    name = "checkGooglePaySupport",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Z",
+    returnType = "Lcom/bytedance/pipo/service/manager/iap/IapChannelSupportResult;",
     parameters = listOf(),
 )
 
@@ -162,12 +162,17 @@ val capcutNeutralizePlayBillingPatch = bytecodePatch(
         )
         patched++
 
-        // 6. GoogleBillingService.isSupportGooglePay returns false
-        GoogleBillingServiceIsSupportGooglePayFingerprint.method.addInstructions(
+        // 6. GoogleBillingService.checkGooglePaySupport returns unavailable
+        GoogleBillingServiceCheckGooglePaySupportFingerprint.method.addInstructions(
             0,
             """
-                const/4 v0, 0x0
-                return v0
+                new-instance v0, Lcom/bytedance/pipo/service/manager/iap/IapChannelSupportResult;
+                const/4 v1, 0x0
+                const/4 v2, 0x3
+                invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+                move-result-object v2
+                invoke-direct {v0, v1, v2}, Lcom/bytedance/pipo/service/manager/iap/IapChannelSupportResult;-><init>(ZLjava/lang/Integer;)V
+                return-object v0
             """,
         )
         patched++

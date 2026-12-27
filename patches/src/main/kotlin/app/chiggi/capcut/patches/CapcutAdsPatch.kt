@@ -32,7 +32,7 @@ private object FreeEditExportRewardAd : Fingerprint(
 )
 private object T4RewardAd : Fingerprint(
     definingClass = "Lcom/vega/ad/impl/reward/T4RewardAdViewModel;",
-    name = "y6",
+    name = "N6",
     returnType = "V",
     parameters = listOf(
         "Lcom/vega/adapi/constant/AdSceneTag;",
@@ -44,7 +44,7 @@ private object T4RewardAd : Fingerprint(
 )
 private object FreeCutsameAd : Fingerprint(
     definingClass = "Lcom/vega/ad/impl/cutsame/FreeCutsameAdViewModel;",
-    name = "D6",
+    name = "S6",
     returnType = "V",
     parameters = listOf(
         "Landroid/os/Bundle;",
@@ -59,7 +59,10 @@ private fun rewardCompletion(callbackRegister: String, returnObject: Boolean): S
     appendLine("const/4 v1, 0x1")
     appendLine("const/4 v2, 0x0")
     appendLine("const-string v3, \"auto_skip\"")
-    appendLine("invoke-direct {v0, v1, v2, v3}, Lcom/vega/adapi/api/freeReward/RewardShowResult;-><init>(ZZLjava/lang/String;)V")
+    appendLine("const/4 v4, 0x0")
+    appendLine("const/4 v5, 0x0")
+    appendLine("const/16 v6, 0x38")
+    appendLine("invoke-direct/range {v0 .. v6}, Lcom/vega/adapi/api/freeReward/RewardShowResult;-><init>(ZZLjava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Ljava/lang/String;I)V")
     appendLine("invoke-interface {$callbackRegister, v0}, Lcom/vega/adapi/api/freeReward/RewardCallBack;->a(Lcom/vega/adapi/api/freeReward/RewardShowResult;)V")
     if (returnObject) {
         appendLine("sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;")

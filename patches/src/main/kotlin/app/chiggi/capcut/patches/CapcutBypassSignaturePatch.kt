@@ -11,7 +11,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private object AppUtilsGetSignatureFingerprint : Fingerprint(
     definingClass = "Lcom/lm/components/utils/AppUtils;",
-    name = "a",
+    name = "c",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Ljava/lang/String;",
     parameters = listOf(),

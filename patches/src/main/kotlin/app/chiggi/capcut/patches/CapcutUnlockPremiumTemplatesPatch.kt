@@ -6,9 +6,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 
 private const val CUTSAME_VM = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;"
-private object CutSameX6 : Fingerprint(definingClass = CUTSAME_VM, name = "x6", returnType = "Z", parameters = listOf())
-private object CutSameA6 : Fingerprint(definingClass = CUTSAME_VM, name = "A6", returnType = "Z", parameters = listOf())
-private object CutSameC6 : Fingerprint(definingClass = CUTSAME_VM, name = "C6", returnType = "Z", parameters = listOf())
+private object CutSameM6 : Fingerprint(definingClass = CUTSAME_VM, name = "M6", returnType = "Z", parameters = listOf())
+private object CutSameP6 : Fingerprint(definingClass = CUTSAME_VM, name = "P6", returnType = "Z", parameters = listOf())
+private object CutSameR6 : Fingerprint(definingClass = CUTSAME_VM, name = "R6", returnType = "Z", parameters = listOf())
 private object TemplateBreakDomainE : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/domain/TemplateBreakDomain;",
     name = "e",
@@ -25,16 +25,16 @@ private object LoginCheckerE : Fingerprint(
 @Suppress("unused")
 val capcutUnlockPremiumTemplatesPatch = bytecodePatch(
     name = "Unlock Premium Templates",
-    description = "Unlocks CapCut 20.0.0 premium template gates and removes the logged-out template lock. Ported from kveld9/kveld-extra-morphe-patches (GPLv3), with corrected 20.0.0 R8 mappings.",
+    description = "Unlocks CapCut 20.7.0 premium template gates and removes the logged-out template lock.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)
-    dependsOn(capcutUnlockPremiumPatch)
+    dependsOn(capcutUnlockUltraPlanPatch)
     execute {
-        listOf(CutSameX6, CutSameA6).forEach {
+        listOf(CutSameM6, CutSameP6).forEach {
             it.method.addInstructions(0, "const/4 v0, 0x1\nreturn v0")
         }
-        listOf(CutSameC6, TemplateBreakDomainE).forEach {
+        listOf(CutSameR6, TemplateBreakDomainE).forEach {
             it.method.addInstructions(0, "const/4 v0, 0x0\nreturn v0")
         }
         LoginCheckerE.method.addInstructions(

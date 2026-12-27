@@ -6,41 +6,41 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.chiggi.capcut.patches.shared.Constants
 import com.android.tools.smali.dexlib2.AccessFlags
 
-private object WatermarkBusinessFunctionQ0Fingerprint : Fingerprint(
+private object WatermarkBusinessFunctionM0Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "Q0",
+    name = "M0",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/vega/subscriptionapi/biz/function/WatermarkSceneParams;"),
 )
 
-private object WatermarkBusinessFunctionC4Fingerprint : Fingerprint(
+private object WatermarkBusinessFunctionH4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "C4",
+    name = "H4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
 )
 
-private object WatermarkBusinessFunctionF4Fingerprint : Fingerprint(
+private object WatermarkBusinessFunctionJ4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "F4",
+    name = "J4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
-    parameters = listOf("Lcom/vega/subscriptionapi/biz/function/WatermarkBusinessParam;", "Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
+    parameters = listOf("LX/3pk;", "Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
 )
 
-private object WatermarkBusinessFunctionV4Fingerprint : Fingerprint(
+private object WatermarkBusinessFunctionA4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "v4",
+    name = "A4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
 )
 
-private object WatermarkBusinessFunctionY2Fingerprint : Fingerprint(
+private object WatermarkBusinessFunctionD2Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "y2",
+    name = "D2",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf(),
@@ -87,11 +87,11 @@ val capcutRemoveWatermarkPatch = bytecodePatch(
             patched++
         }
 
-        forceTrue(WatermarkBusinessFunctionQ0Fingerprint)
-        forceTrue(WatermarkBusinessFunctionC4Fingerprint)
-        forceTrue(WatermarkBusinessFunctionF4Fingerprint)
-        forceTrue(WatermarkBusinessFunctionV4Fingerprint)
-        forceFalse(WatermarkBusinessFunctionY2Fingerprint)
+        forceTrue(WatermarkBusinessFunctionM0Fingerprint)
+        forceTrue(WatermarkBusinessFunctionH4Fingerprint)
+        forceTrue(WatermarkBusinessFunctionJ4Fingerprint)
+        forceTrue(WatermarkBusinessFunctionA4Fingerprint)
+        forceFalse(WatermarkBusinessFunctionD2Fingerprint)
         forceFalse(EditConfigKFingerprint)
 
         println("[Remove Watermark] Applied $patched hooks -> watermark and default ending gates forced to allow removal.")

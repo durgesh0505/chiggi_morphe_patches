@@ -1,5 +1,5 @@
 {
-  "version": "1.27.8",
+  "version": "v1.27.8",
   "patches": [
     {
       "name": "Add food search bar",
@@ -43,7 +43,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -143,7 +143,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -170,7 +170,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -195,7 +195,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -220,7 +220,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -272,7 +272,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -297,7 +297,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -401,7 +401,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -976,7 +976,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -1251,7 +1251,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -1478,7 +1478,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -1578,7 +1578,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -1665,7 +1665,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -1740,7 +1740,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -1915,7 +1915,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -1927,7 +1927,7 @@
     },
     {
       "name": "Remove Login Prompts",
-      "description": "Suppresses cold-start and export login prompts. Cloud, AI and social server features still require a real session.",
+      "description": "Suppresses export login prompts. Cloud, AI and social server features still require a real session.",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [
@@ -1940,7 +1940,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -1965,7 +1965,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -2290,7 +2290,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -2453,33 +2453,8 @@
       "options": []
     },
     {
-      "name": "Unlock Premium",
-      "description": "Ported from kveld9/kveld-extra-morphe-patches (GPLv3). Forces CapCut VIP gates to return true (SubscribeImpl, PayVipImpl, UserVipInfo, UserDetailInfo, VipUserServiceImpl, SubscribeCloudImpl) plus central account status flags (BusinessManager). Cloud-gated assets may still fail.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.lemon.lvoverseas",
-          "name": "CapCut",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#000000",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "20.0.0",
-              "isExperimental": false,
-              "minSdk": 23,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Unlock Premium Templates",
-      "description": "Unlocks CapCut 20.0.0 premium template gates and removes the logged-out template lock. Ported from kveld9/kveld-extra-morphe-patches (GPLv3), with corrected 20.0.0 R8 mappings.",
+      "description": "Unlocks CapCut 20.7.0 premium template gates and removes the logged-out template lock.",
       "default": true,
       "dependencies": [
         "BytecodePatch"
@@ -2494,7 +2469,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -2506,7 +2481,7 @@
     },
     {
       "name": "Unlock Ultra HD Export",
-      "description": "Forces CapCut Ultra HD / high-resolution export gates to unlocked so 4K export options stay available.",
+      "description": "Unlocks CapCut Ultra HD export entitlements and enables the high-resolution export controls.",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [
@@ -2519,7 +2494,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -2531,11 +2506,9 @@
     },
     {
       "name": "Unlock Ultra Plan",
-      "description": "Reports CapCut Ultra as the active locally purchased tier, sets a non-expiring local benefit end date, and disables renewal, cancellation, trial, and expiry-warning states. Server-side credits and cloud entitlements are not granted.",
+      "description": "Unlocks CapCut Ultra and legacy Pro gates locally, with non-expiring benefits and no renewal, trial, expiry, or export-upsell state. Server-side credits and cloud entitlements are not granted.",
       "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
+      "dependencies": [],
       "compatiblePackages": [
         {
           "packageName": "com.lemon.lvoverseas",
@@ -2546,7 +2519,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "20.0.0",
+              "version": "20.7.0",
               "isExperimental": false,
               "minSdk": 23,
               "description": null

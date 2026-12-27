@@ -9,7 +9,20 @@ import com.android.tools.smali.dexlib2.AccessFlags
 private const val USER_DETAIL_INFO = "Lcom/lemon/lv/clipmonetize/data/UserDetailInfo;"
 private const val USER_VIP_INFO = "Lcom/lm/components/subscribe/config/UserVipInfo;"
 private const val API_MODELS_EXT = "Lcom/lemon/lv/clipmonetize/data/APIModelsExtKt;"
+private const val BENEFIT_RESOURCE = "Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"
 private const val FAR_FUTURE_UNIX_SECONDS = "0x3afff4417fL" // 9999-12-31 23:59:59 UTC
+
+private fun booleanGate(
+    definingClass: String,
+    name: String,
+    parameters: List<String> = listOf(),
+) = Fingerprint(
+    definingClass = definingClass,
+    name = name,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = parameters,
+)
 
 private fun userDetailGetter(name: String, returnType: String) = Fingerprint(
     definingClass = USER_DETAIL_INFO,
@@ -80,14 +93,35 @@ private val LegacyCancelSubscribeSnakeCase = userVipGetter("is_cancel_subscribe"
 private val LegacyFirstSubscribe = userVipGetter("isFirstSubscribe", "Z")
 private val LegacyFirstSubscribeSnakeCase = userVipGetter("is_first_subscribe", "Z")
 
+private val vipGates = listOf(
+    booleanGate("Lcom/vega/subscribe/SubscribeImpl;", "isVip"),
+    booleanGate("Lcom/lemon/editor/proxy/PayVipImpl;", "isVip"),
+    booleanGate(USER_VIP_INFO, "isVipUser"),
+    booleanGate(USER_VIP_INFO, "getFlag"),
+    booleanGate(USER_DETAIL_INFO, "isVipUser"),
+    booleanGate(USER_DETAIL_INFO, "getFlag"),
+    booleanGate("Lcom/vega/subscription/legacy/service/VipUserServiceImpl;", "isVip"),
+    booleanGate("Lcom/lemon/editor/proxy/SubscribeCloudImpl;", "isVip"),
+    booleanGate("Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;", "G"),
+    booleanGate("Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;", "D"),
+    booleanGate("Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;", "C", listOf("Z")),
+    booleanGate("Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;", "z", listOf(BENEFIT_RESOURCE)),
+    booleanGate("Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;", "F", listOf(BENEFIT_RESOURCE)),
+    booleanGate("Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;", "Z", listOf(BENEFIT_RESOURCE, "Z")),
+)
+
+private val exportUpsellGates = listOf(
+    booleanGate("Lcom/vega/subscription/biz/function/VipExportBusinessFunction;", "q3"),
+    booleanGate("Lcom/vega/subscription/biz/function/VipExportBusinessFunction;", "s0"),
+)
+
 @Suppress("unused")
 val capcutUnlockUltraPlanPatch = bytecodePatch(
     name = "Unlock Ultra Plan",
-    description = "Reports CapCut Ultra as the active locally purchased tier, sets a non-expiring local benefit end date, and disables renewal, cancellation, trial, and expiry-warning states. Server-side credits and cloud entitlements are not granted.",
+    description = "Unlocks CapCut Ultra and legacy Pro gates locally, with non-expiring benefits and no renewal, trial, expiry, or export-upsell state. Server-side credits and cloud entitlements are not granted.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)
-    dependsOn(capcutUnlockPremiumPatch)
 
     execute {
         var patched = 0
@@ -154,7 +188,9 @@ val capcutUnlockUltraPlanPatch = bytecodePatch(
         patched++
 
         forceLong(SubscriptionNextRenewalFingerprint, "0x0")
+        vipGates.forEach { forceBoolean(it, true) }
+        exportUpsellGates.forEach { forceBoolean(it, false) }
 
-        println("[Unlock Ultra Plan] Applied $patched hooks -> Ultra is active locally through 9999-12-31 with no renewal or trial state.")
+        println("[Unlock Ultra Plan] Applied $patched hooks -> Ultra and legacy Pro gates are active locally.")
     }
 }
