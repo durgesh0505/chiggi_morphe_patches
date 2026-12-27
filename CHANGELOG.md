@@ -1,3 +1,9 @@
+## [1.28.0](https://github.com/durgesh0505/chiggi_morphe_patches/compare/v1.27.8...v1.28.0) (2026-12-27)
+
+### ✨ New Features
+
+* **capcut:** port patches to 20.7.0 and merge Pro into Ultra ([abb63a7](https://github.com/durgesh0505/chiggi_morphe_patches/commit/abb63a7b42e3fdfdb8cdaf72fc973030a9de29ca))
+
 ## [1.27.8](https://github.com/durgesh0505/chiggi_morphe_patches/compare/v1.27.7...v1.27.8) (2026-11-09)
 
 ### 🐛 Bug Fixes
